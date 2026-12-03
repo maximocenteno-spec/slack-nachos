@@ -1,0 +1,1224 @@
+{
+  "files": [
+    "chat_data_f1_full_testing.json"
+  ],
+  "fileNames": {
+    "chat_data_f1_full_testing.json": "F1 Full Testing"
+  },
+  "currentConfig": {
+    "metadata": {
+      "name": "F1 Full Testing",
+      "channels": {
+        "general": "C0BE26CGJ4S",
+        "marketing-strategy": "C0BGDEU73C1"
+      },
+      "tokenEnv": {
+        "ashley": "F1_SLACK_TOKEN_ASHLEY",
+        "brenda": "F1_SLACK_TOKEN_BRENDA",
+        "cindy": "F1_SLACK_TOKEN_CINDY",
+        "admin": "F1_SLACK_TOKEN_ADMIN",
+        "marketingAgent": "F1_SLACK_TOKEN_MARKETING_AGENT"
+      },
+      "personaTypes": {
+        "marketingAgent": "agent"
+      },
+      "interactivity": {
+        "appTokenEnv": "F1_SLACK_SOCKET_TOKEN",
+        "botTokenEnv": "F1_SLACK_BOT_TOKEN"
+      }
+    },
+    "history": [
+      {
+        "id": 2,
+        "channel": "general",
+        "user": "ashley",
+        "type": "simple",
+        "text": "Looking forward to the kickoff later today! We have many new ideas to share.",
+        "displayed": false,
+        "delay": 1,
+        "reactions": [
+          {
+            "user": "ashley",
+            "emoji": "100"
+          },
+          {
+            "user": "brenda",
+            "emoji": "100"
+          },
+          {
+            "user": "cindy",
+            "emoji": "100"
+          },
+          {
+            "user": "brenda",
+            "emoji": "saluting_face"
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "channel": "general",
+        "user": "brenda",
+        "type": "simple",
+        "text": "This is a test 1",
+        "replyTo": 2,
+        "displayed": false,
+        "delay": 1
+      },
+      {
+        "id": 4,
+        "channel": "general",
+        "user": "brenda",
+        "type": "simple",
+        "text": "This is a test 2",
+        "replyTo": 2,
+        "displayed": false,
+        "delay": 1
+      },
+      {
+        "id": 5,
+        "channel": "general",
+        "user": "ashley",
+        "type": "image",
+        "image": "images/Google Slides.png",
+        "text": "Thank you team for a great campaign kickoff today. Re-sending the strategy here.",
+        "displayed": false,
+        "reactions": [
+          {
+            "user": "ashley",
+            "emoji": "+1"
+          },
+          {
+            "user": "brenda",
+            "emoji": "+1"
+          },
+          {
+            "user": "cindy",
+            "emoji": "+1"
+          },
+          {
+            "user": "brenda",
+            "emoji": "heart"
+          },
+          {
+            "user": "ashley",
+            "emoji": "heart"
+          },
+          {
+            "user": "cindy",
+            "emoji": "heart"
+          },
+          {
+            "user": "brenda",
+            "emoji": "racing_car"
+          },
+          {
+            "user": "ashley",
+            "emoji": "racing_car"
+          },
+          {
+            "user": "cindy",
+            "emoji": "racing_car"
+          }
+        ]
+      }
+    ],
+    "messages": [
+      {
+        "id": 100,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "simple",
+        "text": "Onboarding for Summit Industrial Systems is underway (`job-84210112`). It'll go through existence check, role assignment, supplier info, certification review, financial data integrity, and risk scoring, with live progress posted in <#C0BGDEU73C1>. The final step \u2014 Supplier Master Update \u2014 will need your manual sign-off once the automated stages finish.",
+        "delay": 0.5,
+        "displayed": false
+      },
+      {
+        "id": 101,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_table",
+        "text": "Supplier Onboarding \u00b7 Summit Industrial Systems",
+        "onboardingTable": {
+          "supplier": "Summit Industrial Systems",
+          "initiatedBy": "Katie O'Neil",
+          "supplierId": "SUP-99402001",
+          "region": "North America",
+          "defaultTaskDelay": 800,
+          "sections": [
+            {
+              "name": "Gather supplier information",
+              "description": "Autonomous agents are currently collecting records and verifying documentation.",
+              "completeDescription": "All supplier records collected and verified \u2014 no duplicates found.",
+              "icon": "gear",
+              "sourceLabel": "Supplier Onboarding Document",
+              "tasks": [
+                {
+                  "name": "Get supplier information from e-mail",
+                  "agent": "Generalist Agent",
+                  "delay": 800
+                },
+                {
+                  "name": "Verify supplier has not been previously onboarded",
+                  "agent": "Generalist Agent",
+                  "delay": 800
+                },
+                {
+                  "name": "Obtain historical supplier information from Snowflake",
+                  "agent": "Generalist Agent",
+                  "delay": 800
+                }
+              ]
+            },
+            {
+              "name": "Review certs/docs",
+              "description": "<https://www.salesforce.com|@Document Agent> is currently reviewing this supplier's credentials and compliance documentation.",
+              "completeDescription": "All certifications verified and compliance documents validated.",
+              "icon": "folder",
+              "sourceLabel": "Compliance Verification Report",
+              "tasks": [
+                {
+                  "name": "Consolidate certification details",
+                  "agent": "Document Agent",
+                  "delay": 800
+                },
+                {
+                  "name": "Verify GISO-9001 quality compliance certificate",
+                  "agent": "Document Agent",
+                  "delay": 800
+                },
+                {
+                  "name": "Validate tax clearance & W-9 form",
+                  "agent": "Document Agent",
+                  "delay": 800,
+                  "pauseBefore": true
+                }
+              ]
+            },
+            {
+              "name": "Supplier ERP update",
+              "description": "Creating the supplier record in SAP \u2014 activation and availability check follow once provisioning completes.",
+              "completeDescription": "Supplier record created, activated, and confirmed available in SAP.",
+              "icon": "cube",
+              "sourceLabel": "SAP Sync Logs",
+              "tasks": [
+                {
+                  "name": "Create record and provision supplier account",
+                  "agent": "Systems Integration Agent",
+                  "delay": 800
+                },
+                {
+                  "name": "Activate supplier status and sync master data",
+                  "agent": "Systems Integration Agent",
+                  "delay": 800
+                },
+                {
+                  "name": "Confirm supplier availability in SAP",
+                  "agent": "Systems Integration Agent",
+                  "delay": 800
+                }
+              ],
+              "stall": true,
+              "stallAfter": 0,
+              "stallDescription": "Awaiting approval \u2014 ERP integration requires manual authorization",
+              "stallCta": {
+                "nextStep": "*Next Step:* Authorize the ERP integration in Agentforce Operations to continue execution",
+                "buttons": [
+                  {
+                    "text": "Open in Agentforce Operations",
+                    "actionId": "actionId-resolve",
+                    "style": "primary",
+                    "url": "https://www.salesforce.com"
+                  },
+                  {
+                    "text": "Resume Onboarding",
+                    "actionId": "actionId-resume"
+                  }
+                ]
+              }
+            }
+          ],
+          "completeCta": {
+            "message": ":white_check_mark:  *Supplier Successfully Onboarded* \u2014 All information and ERP records have been synchronized.",
+            "buttons": []
+          }
+        },
+        "displayed": false
+      },
+      {
+        "id": 101001,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Gather supplier information \u2014 Get supplier information from e-mail",
+        "delay": 0.8,
+        "sendAutomatically": false,
+        "displayed": false
+      },
+      {
+        "id": 101002,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Gather supplier information \u2014 Verify supplier has not been previously onboarded",
+        "delay": 0.8,
+        "sendAutomatically": true,
+        "displayed": false
+      },
+      {
+        "id": 101003,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Gather supplier information \u2014 Obtain historical supplier information from Snowflake",
+        "delay": 0.8,
+        "sendAutomatically": true,
+        "displayed": false
+      },
+      {
+        "id": 101004,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Review certs/docs \u2014 Consolidate certification details",
+        "delay": 0.8,
+        "sendAutomatically": true,
+        "displayed": false
+      },
+      {
+        "id": 101005,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Review certs/docs \u2014 Verify GISO-9001 quality compliance certificate",
+        "delay": 0.8,
+        "sendAutomatically": true,
+        "displayed": false
+      },
+      {
+        "id": 101006,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Review certs/docs \u2014 Validate tax clearance & W-9 form",
+        "delay": 0.8,
+        "sendAutomatically": false,
+        "displayed": false
+      },
+      {
+        "id": 101007,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Supplier ERP update \u2014 Create record and provision supplier account",
+        "delay": 0.8,
+        "sendAutomatically": false,
+        "displayed": false
+      },
+      {
+        "id": 101008,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Supplier ERP update \u2014 Activate supplier status and sync master data",
+        "delay": 0.8,
+        "sendAutomatically": true,
+        "displayed": false
+      },
+      {
+        "id": 101009,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Supplier ERP update \u2014 Confirm supplier availability in SAP",
+        "delay": 0.8,
+        "sendAutomatically": true,
+        "displayed": false
+      },
+      {
+        "id": 0,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "block",
+        "onClick": "markDone",
+        "unfurl_links": false,
+        "unfurl_media": false,
+        "text": "Warranty exception approval needed for Case 00001024",
+        "delay": 0.5,
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "*Warranty exception | Case <https://laulima-service-aug26.lightning.force.com|00001024>*\n\ud83d\udd34 *LIVE CALL \u00b7 APPROVAL NEEDED*"
+            }
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "Jordan is assisting a customer whose outdoor camera has a dark, blurry live view."
+            }
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "> *Assessment:* Likely moisture behind the inner lens seal, based on the customer-submitted photo.\n> *Warranty:* Expired 12 days ago\n> *Requested Action:* Approve a one-time complimentary camera replacement."
+            }
+          },
+          {
+            "type": "actions",
+            "block_id": "warranty_exception_actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Open Case"
+                },
+                "action_id": "open_case",
+                "url": "https://laulima-service-aug26.lightning.force.com"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Approve Exception"
+                },
+                "action_id": "approve_exception",
+                "value": "{\"caseNumber\":\"00001024\",\"caseId\":\"\"}",
+                "style": "primary",
+                "confirm": {
+                  "title": {
+                    "type": "plain_text",
+                    "text": "Approve exception?"
+                  },
+                  "text": {
+                    "type": "mrkdwn",
+                    "text": "Approve a complimentary replacement for Case 00001024?"
+                  },
+                  "confirm": {
+                    "type": "plain_text",
+                    "text": "Approve"
+                  },
+                  "deny": {
+                    "type": "plain_text",
+                    "text": "Cancel"
+                  }
+                }
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Decline"
+                },
+                "action_id": "decline_exception",
+                "value": "{\"caseNumber\":\"00001024\",\"caseId\":\"\"}",
+                "style": "danger",
+                "confirm": {
+                  "title": {
+                    "type": "plain_text",
+                    "text": "Decline exception?"
+                  },
+                  "text": {
+                    "type": "mrkdwn",
+                    "text": "Decline the warranty exception for Case 00001024?"
+                  },
+                  "confirm": {
+                    "type": "plain_text",
+                    "text": "Decline"
+                  },
+                  "deny": {
+                    "type": "plain_text",
+                    "text": "Cancel"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "clickOutcomes": {
+          "approve_exception": {
+            "text": "Warranty exception approved for Case 00001024",
+            "blocks": [
+              {
+                "type": "section",
+                "text": {
+                  "type": "mrkdwn",
+                  "text": "*Warranty exception | Case <https://laulima-service-aug26.lightning.force.com|00001024>*\n\ud83d\udfe2 *APPROVED \u00b7 <@{{userId}}>*"
+                }
+              },
+              {
+                "type": "section",
+                "text": {
+                  "type": "mrkdwn",
+                  "text": "Jordan is assisting a customer whose outdoor camera has a dark, blurry live view."
+                }
+              },
+              {
+                "type": "section",
+                "text": {
+                  "type": "mrkdwn",
+                  "text": "> *Assessment:* Likely moisture behind the inner lens seal, based on the customer-submitted photo.\n> *Warranty:* Expired 12 days ago\n> *Requested Action:* Approve a one-time complimentary camera replacement."
+                }
+              },
+              {
+                "type": "section",
+                "text": {
+                  "type": "mrkdwn",
+                  "text": "Jordan has been notified and is completing the replacement with the customer."
+                }
+              },
+              {
+                "type": "actions",
+                "elements": [
+                  {
+                    "type": "button",
+                    "text": {
+                      "type": "plain_text",
+                      "text": "Open Case"
+                    },
+                    "action_id": "open_case",
+                    "url": "https://laulima-service-aug26.lightning.force.com"
+                  }
+                ]
+              }
+            ]
+          },
+          "decline_exception": {
+            "text": "Warranty exception declined for Case 00001024",
+            "blocks": [
+              {
+                "type": "section",
+                "text": {
+                  "type": "mrkdwn",
+                  "text": "*Warranty exception | Case <https://laulima-service-aug26.lightning.force.com|00001024>*\n\ud83d\udd34 *DECLINED \u00b7 <@{{userId}}>*"
+                }
+              },
+              {
+                "type": "section",
+                "text": {
+                  "type": "mrkdwn",
+                  "text": "Jordan is assisting a customer whose outdoor camera has a dark, blurry live view."
+                }
+              },
+              {
+                "type": "section",
+                "text": {
+                  "type": "mrkdwn",
+                  "text": "> *Assessment:* Likely moisture behind the inner lens seal, based on the customer-submitted photo.\n> *Warranty:* Expired 12 days ago\n> *Requested Action:* Approve a one-time complimentary camera replacement."
+                }
+              },
+              {
+                "type": "section",
+                "text": {
+                  "type": "mrkdwn",
+                  "text": "Jordan has been notified that the exception was declined."
+                }
+              },
+              {
+                "type": "actions",
+                "elements": [
+                  {
+                    "type": "button",
+                    "text": {
+                      "type": "plain_text",
+                      "text": "Open Case"
+                    },
+                    "action_id": "open_case",
+                    "url": "https://laulima-service-aug26.lightning.force.com"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "displayed": false
+      },
+      {
+        "id": 1,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_table",
+        "text": "Supplier Onboarding \u00b7 Summit Industrial Systems",
+        "onboardingTable": {
+          "supplier": "Summit Industrial Systems",
+          "defaultTaskDelay": 1500,
+          "sections": [
+            {
+              "name": "Supplier Existence Verification in SAP",
+              "tasks": [
+                {
+                  "name": "Check if supplier exists in SAP records",
+                  "delay": 3000
+                }
+              ]
+            },
+            {
+              "name": "Role Assignment",
+              "tasks": [
+                {
+                  "name": "Assign contacts based on Snowflake Assignment Matrix",
+                  "delay": 1500
+                },
+                "Get reference date"
+              ]
+            },
+            {
+              "name": "Supplier Information",
+              "tasks": [
+                "Provide onboarding information",
+                {
+                  "name": "Validate information",
+                  "delay": 1000
+                },
+                {
+                  "name": "Obtain historical supplier information from Snowflake",
+                  "delay": 2000
+                }
+              ]
+            },
+            {
+              "name": "Certification Review",
+              "tasks": [
+                "Consolidate certification details",
+                "Highlight certification concerns",
+                {
+                  "name": "Save certificates to SharePoint",
+                  "delay": 1500
+                }
+              ]
+            },
+            {
+              "name": "Financial Data Integrity",
+              "tasks": [
+                {
+                  "name": "Perform data consistency across banking information",
+                  "delay": 1500
+                },
+                {
+                  "name": "Compare historical financial analysis with submitted",
+                  "delay": 1000
+                }
+              ]
+            },
+            {
+              "name": "Supplier Scoring and Risk Assessment",
+              "tasks": [
+                {
+                  "name": "Generate score audit and calculate risk score",
+                  "delay": 2000
+                },
+                "Evaluate supplier onboarding eligibility"
+              ]
+            },
+            {
+              "name": "Supplier Master Update",
+              "tasks": [
+                {
+                  "name": "Create Supplier in SAP",
+                  "delay": 2000
+                },
+                {
+                  "name": "Activate Supplier in SAP",
+                  "delay": 2000
+                },
+                {
+                  "name": "Supplier is available in SAP",
+                  "delay": 3500
+                },
+                "Create first purchase order in SAP"
+              ],
+              "stall": true
+            }
+          ]
+        },
+        "displayed": false
+      },
+      {
+        "id": 1001,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Supplier Existence Verification in SAP \u2014 Check if supplier exists in SAP records",
+        "delay": 3,
+        "sendAutomatically": false,
+        "displayed": false
+      },
+      {
+        "id": 1002,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Role Assignment \u2014 Assign contacts based on Snowflake Assignment Matrix",
+        "delay": 1.5,
+        "sendAutomatically": true,
+        "displayed": false
+      },
+      {
+        "id": 1003,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Role Assignment \u2014 Get reference date",
+        "delay": 1.5,
+        "sendAutomatically": true,
+        "displayed": false
+      },
+      {
+        "id": 1004,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Supplier Information \u2014 Provide onboarding information",
+        "delay": 1.5,
+        "sendAutomatically": true,
+        "displayed": false
+      },
+      {
+        "id": 1005,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Supplier Information \u2014 Validate information",
+        "delay": 1,
+        "sendAutomatically": true,
+        "displayed": false
+      },
+      {
+        "id": 1006,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Supplier Information \u2014 Obtain historical supplier information from Snowflake",
+        "delay": 2,
+        "sendAutomatically": true,
+        "displayed": false
+      },
+      {
+        "id": 1007,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Certification Review \u2014 Consolidate certification details",
+        "delay": 1.5,
+        "sendAutomatically": true,
+        "displayed": false
+      },
+      {
+        "id": 1008,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Certification Review \u2014 Highlight certification concerns",
+        "delay": 1.5,
+        "sendAutomatically": true,
+        "displayed": false
+      },
+      {
+        "id": 1009,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Certification Review \u2014 Save certificates to SharePoint",
+        "delay": 1.5,
+        "sendAutomatically": true,
+        "displayed": false
+      },
+      {
+        "id": 1010,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Financial Data Integrity \u2014 Perform data consistency across banking information",
+        "delay": 1.5,
+        "sendAutomatically": true,
+        "displayed": false
+      },
+      {
+        "id": 1011,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Financial Data Integrity \u2014 Compare historical financial analysis with submitted",
+        "delay": 1,
+        "sendAutomatically": true,
+        "displayed": false
+      },
+      {
+        "id": 1012,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Supplier Scoring and Risk Assessment \u2014 Generate score audit and calculate risk score",
+        "delay": 2,
+        "sendAutomatically": true,
+        "displayed": false
+      },
+      {
+        "id": 1013,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Supplier Scoring and Risk Assessment \u2014 Evaluate supplier onboarding eligibility",
+        "delay": 1.5,
+        "sendAutomatically": true,
+        "displayed": false
+      },
+      {
+        "id": 1014,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Supplier Master Update \u2014 Create Supplier in SAP",
+        "delay": 2,
+        "sendAutomatically": false,
+        "displayed": false
+      },
+      {
+        "id": 1015,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Supplier Master Update \u2014 Activate Supplier in SAP",
+        "delay": 2,
+        "sendAutomatically": true,
+        "displayed": false
+      },
+      {
+        "id": 1016,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Supplier Master Update \u2014 Supplier is available in SAP",
+        "delay": 3.5,
+        "sendAutomatically": true,
+        "displayed": false
+      },
+      {
+        "id": 1017,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Supplier Master Update \u2014 Create first purchase order in SAP",
+        "delay": 1.5,
+        "sendAutomatically": true,
+        "displayed": false
+      },
+      {
+        "id": 6,
+        "channel": "marketing-strategy",
+        "user": "cindy",
+        "type": "simple",
+        "text": "<@U0BE5R4TQTW> can you take point on spinning up the British Grand Prix campaign? Would love to get the campaign drafted and targeting locked in ASAP given the race is coming up fast. New priority here, increasing subscriptions for F1 TV. ",
+        "displayed": false,
+        "delay": 0.5
+      },
+      {
+        "id": 7,
+        "channel": "marketing-strategy",
+        "user": "brenda",
+        "type": "simple",
+        "text": "On it \u2014 pulling up the brief now.",
+        "skip": true,
+        "displayed": false
+      },
+      {
+        "id": 8,
+        "user": "cindy",
+        "type": "simple",
+        "text": "The test of new react ",
+        "displayed": false,
+        "delay": 0.5,
+        "sendAutomatically": true,
+        "channelLookup": {
+          "name": "marketing-strategy"
+        }
+      },
+      {
+        "id": 9,
+        "channel": "marketing-strategy",
+        "user": "ashley",
+        "type": "simple",
+        "text": "<@U0BH22XBLES> Check out the brief I just shared for our quarterly campaign strategy. I need to create a campaign to increase F1 TV subscribers ahead of the upcoming British Grand Prix. Segment should be lapsed and light digital viewers in Europe and South America. Our budget is \u00a350K.",
+        "displayed": false,
+        "delay": 1
+      },
+      {
+        "id": 10,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "image",
+        "image": "images/Tableau Viz.png",
+        "text": "Got it! Based on last year's F1 TV viewership data from the 2025 British GP \u2014 Australian audience engagement was 3.2x baseline.",
+        "replyTo": 9,
+        "displayed": false,
+        "delay": 1.5
+      },
+      {
+        "id": 11,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "block",
+        "text": "Campaign draft ready: British GP \u2014 F1 TV subscribers",
+        "displayed": false,
+        "delay": 1.5,
+        "blocks": [
+          {
+            "type": "header",
+            "text": {
+              "type": "plain_text",
+              "text": "\ud83c\udfc1 Campaign Draft: British Grand Prix",
+              "emoji": true
+            }
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "*Goal:* Increase *F1 TV* subscribers ahead of the British GP.\n*Segment:* Lapsed & light digital viewers in Europe and South America."
+            }
+          },
+          {
+            "type": "section",
+            "fields": [
+              {
+                "type": "mrkdwn",
+                "text": "*Budget:*\n\u00a350K"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Channel:*\nDigital / Social"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Owner:*\nAshley"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Status:*\n:large_yellow_circle: Draft"
+              }
+            ]
+          },
+          {
+            "type": "divider"
+          },
+          {
+            "type": "context",
+            "elements": [
+              {
+                "type": "mrkdwn",
+                "text": "Generated by *Marketing Goals Agent* \u00b7 Review before launch"
+              }
+            ]
+          }
+        ],
+        "reactions": [
+          {
+            "user": "ashley",
+            "emoji": "eyes"
+          },
+          {
+            "user": "cindy",
+            "emoji": "rocket"
+          }
+        ]
+      },
+      {
+        "id": 12,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_table",
+        "text": "Supplier Onboarding \u00b7 Summit Industrial Systems",
+        "onboardingTable": {
+          "supplier": "Summit Industrial Systems",
+          "defaultTaskDelay": 1500,
+          "sections": [
+            {
+              "name": "Supplier Existence Verification in SAP",
+              "tasks": [
+                {
+                  "name": "Check if supplier exists in SAP records",
+                  "delay": 3000
+                }
+              ]
+            },
+            {
+              "name": "Role Assignment",
+              "tasks": [
+                {
+                  "name": "Assign contacts based on Snowflake Assignment Matrix",
+                  "delay": 1500
+                },
+                "Get reference date"
+              ]
+            },
+            {
+              "name": "Supplier Information",
+              "tasks": [
+                "Provide onboarding information",
+                {
+                  "name": "Validate information",
+                  "delay": 1000
+                },
+                {
+                  "name": "Obtain historical supplier information from Snowflake",
+                  "delay": 2000
+                }
+              ]
+            },
+            {
+              "name": "Certification Review",
+              "tasks": [
+                "Consolidate certification details",
+                "Highlight certification concerns",
+                {
+                  "name": "Save certificates to SharePoint",
+                  "delay": 1500
+                }
+              ]
+            },
+            {
+              "name": "Financial Data Integrity",
+              "tasks": [
+                {
+                  "name": "Perform data consistency across banking information",
+                  "delay": 1500
+                },
+                {
+                  "name": "Compare historical financial analysis with submitted",
+                  "delay": 1000
+                }
+              ]
+            },
+            {
+              "name": "Supplier Scoring and Risk Assessment",
+              "tasks": [
+                {
+                  "name": "Generate score audit and calculate risk score",
+                  "delay": 2000
+                },
+                "Evaluate supplier onboarding eligibility"
+              ]
+            },
+            {
+              "name": "Supplier Master Update",
+              "tasks": [
+                {
+                  "name": "Create Supplier in SAP",
+                  "delay": 2000
+                },
+                {
+                  "name": "Activate Supplier in SAP",
+                  "delay": 2000
+                },
+                {
+                  "name": "Supplier is available in SAP",
+                  "delay": 3500
+                },
+                "Create first purchase order in SAP"
+              ],
+              "stall": true
+            }
+          ]
+        },
+        "displayed": false
+      },
+      {
+        "id": 12001,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Supplier Existence Verification in SAP \u2014 Check if supplier exists in SAP records",
+        "delay": 3,
+        "sendAutomatically": false,
+        "displayed": false
+      },
+      {
+        "id": 12002,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Role Assignment \u2014 Assign contacts based on Snowflake Assignment Matrix",
+        "delay": 1.5,
+        "sendAutomatically": true,
+        "displayed": false
+      },
+      {
+        "id": 12003,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Role Assignment \u2014 Get reference date",
+        "delay": 1.5,
+        "sendAutomatically": true,
+        "displayed": false
+      },
+      {
+        "id": 12004,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Supplier Information \u2014 Provide onboarding information",
+        "delay": 1.5,
+        "sendAutomatically": true,
+        "displayed": false
+      },
+      {
+        "id": 12005,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Supplier Information \u2014 Validate information",
+        "delay": 1,
+        "sendAutomatically": true,
+        "displayed": false
+      },
+      {
+        "id": 12006,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Supplier Information \u2014 Obtain historical supplier information from Snowflake",
+        "delay": 2,
+        "sendAutomatically": true,
+        "displayed": false
+      },
+      {
+        "id": 12007,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Certification Review \u2014 Consolidate certification details",
+        "delay": 1.5,
+        "sendAutomatically": true,
+        "displayed": false
+      },
+      {
+        "id": 12008,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Certification Review \u2014 Highlight certification concerns",
+        "delay": 1.5,
+        "sendAutomatically": true,
+        "displayed": false
+      },
+      {
+        "id": 12009,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Certification Review \u2014 Save certificates to SharePoint",
+        "delay": 1.5,
+        "sendAutomatically": true,
+        "displayed": false
+      },
+      {
+        "id": 12010,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Financial Data Integrity \u2014 Perform data consistency across banking information",
+        "delay": 1.5,
+        "sendAutomatically": true,
+        "displayed": false
+      },
+      {
+        "id": 12011,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Financial Data Integrity \u2014 Compare historical financial analysis with submitted",
+        "delay": 1,
+        "sendAutomatically": true,
+        "displayed": false
+      },
+      {
+        "id": 12012,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Supplier Scoring and Risk Assessment \u2014 Generate score audit and calculate risk score",
+        "delay": 2,
+        "sendAutomatically": true,
+        "displayed": false
+      },
+      {
+        "id": 12013,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Supplier Scoring and Risk Assessment \u2014 Evaluate supplier onboarding eligibility",
+        "delay": 1.5,
+        "sendAutomatically": true,
+        "displayed": false
+      },
+      {
+        "id": 12014,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Supplier Master Update \u2014 Create Supplier in SAP",
+        "delay": 2,
+        "sendAutomatically": false,
+        "displayed": false
+      },
+      {
+        "id": 12015,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Supplier Master Update \u2014 Activate Supplier in SAP",
+        "delay": 2,
+        "sendAutomatically": true,
+        "displayed": false
+      },
+      {
+        "id": 12016,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Supplier Master Update \u2014 Supplier is available in SAP",
+        "delay": 3.5,
+        "sendAutomatically": true,
+        "displayed": false
+      },
+      {
+        "id": 12017,
+        "channel": "marketing-strategy",
+        "user": "marketingAgent",
+        "type": "onboarding_advance",
+        "text": "Supplier Master Update \u2014 Create first purchase order in SAP",
+        "delay": 1.5,
+        "sendAutomatically": true,
+        "displayed": false
+      },
+      {
+        "id": 13,
+        "channel": "marketing-strategy",
+        "user": "ashley",
+        "type": "simple",
+        "text": "this is the last message",
+        "displayed": false
+      }
+    ],
+    "filename": "chat_data_f1_full_testing.json"
+  },
+  "personas": [
+    "ashley",
+    "brenda",
+    "cindy",
+    "marketingAgent"
+  ],
+  "sentLogCount": 0,
+  "mentionNames": {
+    "U0BH22XBLES": "Marketing Goals Agent",
+    "U0BE5R4TQTW": "Ashley Evans"
+  },
+  "personaTypes": {
+    "marketingAgent": "agent"
+  }
+}

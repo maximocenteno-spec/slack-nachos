@@ -1,0 +1,69 @@
+/* Shared tag metrics, including badges rendered in portaled dialogs. */
+:root {
+  --sdc-tag-radius: 4px;
+  --sdc-tag-font-size: 11px;
+  --sdc-tag-line-height: 16px;
+  --sdc-tag-height: 22px;
+  --sdc-tag-padding: 2px 6px;
+}
+
+/* Include custom tags alongside both shared Badge implementations. */
+:root .app-tag,
+.slack-inspired :is(
+  .conversation-badge,
+  .linked-message-badge,
+  .thread-reply-badge,
+  .message-selection-label,
+  .message-update-badge,
+  .floating-runner-status,
+  .floating-runner-update,
+  .floating-runner-channel,
+  .slack-preview-role
+),
+.reference-message-editor :is(
+  .sdc-badge,
+  .sdc-savestate--dirty,
+  .sdc-savestate--save-failed,
+  .sdc-savestate--conflict,
+  .role-badge,
+  .msg-auto-pill,
+  .msg-hold-pill,
+  .msg-next-badge,
+  .msg-live-pill,
+  .cc-think-badge,
+  .cc-create-badge,
+  .cc-chip,
+  .cc-status,
+  .persona-chip,
+  .sdc-claude__chip,
+  .sdc-think__chip,
+  .sdc-edit-group__count,
+  .sdc-onb-preview__count
+) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 0;
+  height: var(--sdc-tag-height);
+  min-height: var(--sdc-tag-height);
+  padding: var(--sdc-tag-padding);
+  border-radius: var(--sdc-tag-radius);
+  font-family: var(--sdc-font-family, inherit);
+  font-size: var(--sdc-tag-font-size);
+  font-weight: 600;
+  line-height: var(--sdc-tag-line-height);
+  letter-spacing: 0;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+/* The editor's status text has its own typography rule; use the same tag metrics. */
+.reference-message-editor .edit-floating-context-line .sdc-savestate .sdc-savestate__label {
+  font-size: var(--sdc-tag-font-size);
+  line-height: var(--sdc-tag-line-height);
+  font-weight: 600;
+}
+

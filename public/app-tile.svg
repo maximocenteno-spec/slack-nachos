@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Slack Demo Control app tile</title>
+  <desc id="desc">The Cue Loop logo on a rounded ocean-blue app tile.</desc>
+  <rect width="128" height="128" rx="24" fill="#0176D3" />
+  <g transform="translate(16 16) scale(.75)">
+    <path
+      fill="#FFFFFF"
+      fill-rule="evenodd"
+      d="M18 14h48c30 0 46 18 46 43S96 100 66 100H18V14Zm30 24v38h18c14 0 22-7 22-19s-8-19-22-19H48Z"
+    />
+    <path
+      fill="#90C8F8"
+      fill-rule="evenodd"
+      d="M48 14h18c30 0 46 18 46 43S96 100 66 100H48V76h18c14 0 22-7 22-19s-8-19-22-19H48V14Z"
+    />
+    <path fill="#FFFFFF" d="m56 46 18 11-18 11V46Z" />
+    <path fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-width="7" d="M40 103h48" />
+    <circle cx="42" cy="103" r="8" fill="#FFFFFF" stroke="#0176D3" stroke-width="3" />
+    <circle cx="65" cy="103" r="8" fill="#FFFFFF" stroke="#0176D3" stroke-width="3" />
+    <circle cx="88" cy="103" r="8" fill="#90C8F8" stroke="#0176D3" stroke-width="3" />
+  </g>
+</svg>

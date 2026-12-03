@@ -1,0 +1,93 @@
+.prototype-editor {
+  padding: 24px;
+  color: var(--sdc-color-text, #181818);
+  font-size: 13px;
+}
+.prototype-toolbar,
+.prototype-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.prototype-toolbar span {
+  color: #657381;
+  margin-right: auto;
+}
+.prototype-editor button,
+.prototype-upload {
+  border: 1px solid #d7dfe7;
+  background: white;
+  border-radius: 5px;
+  padding: 7px 11px;
+  cursor: pointer;
+  font: inherit;
+}
+.prototype-editor .prototype-primary {
+  background: #337ac6;
+  color: white;
+  border-color: #337ac6;
+}
+.prototype-editor button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.prototype-editor input:not([type="checkbox"]),
+.prototype-editor textarea {
+  border: 1px solid #cbd5df;
+  border-radius: 5px;
+  padding: 9px;
+  font: inherit;
+  background: white;
+  color: #181818;
+}
+.prototype-editor textarea {
+  width: 100%;
+  min-height: 80px;
+  resize: vertical;
+  margin: 12px 0;
+  box-sizing: border-box;
+}
+.prototype-editor label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.prototype-row input {
+  width: 130px;
+}
+.prototype-row input[type="number"] {
+  width: 65px;
+}
+.prototype-message {
+  background: white;
+  border: 1px solid #dce3eb;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 14px 0;
+}
+.prototype-name input {
+  min-width: 280px;
+}
+.prototype-upload input {
+  display: none;
+}
+.prototype-status {
+  min-height: 20px;
+  color: #526477;
+}
+.prototype-editor .prototype-json {
+  height: 60vh;
+  font:
+    12px/1.6 ui-monospace,
+    monospace;
+}
+.prototype-reset {
+  margin-top: 30px;
+  color: #657381;
+}
+.prototype-editor input:focus-visible,
+.prototype-editor textarea:focus-visible {
+  outline: 2px solid #337ac6;
+  outline-offset: 2px;
+}

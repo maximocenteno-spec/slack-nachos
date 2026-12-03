@@ -1,0 +1,381 @@
+{
+  "common": {
+    "close": "Close"
+  },
+  "messageComposer": {
+    "label": "Message content",
+    "placeholder": "Type the message…",
+    "toolbarLabel": "Message formatting",
+    "bold": "Bold",
+    "italic": "Italic",
+    "link": "Link",
+    "linkDialog": "Insert link",
+    "linkUrl": "URL",
+    "insertLink": "Insert",
+    "bulletedList": "Bulleted list",
+    "quote": "Quote",
+    "emoji": "Emoji",
+    "emojiPicker": "Emoji picker",
+    "code": "Code"
+  },
+  "nav": {
+    "run": "Run",
+    "edit": "Edit"
+  },
+  "inspector": {
+    "label": "Details",
+    "tabsLabel": "Run detail views",
+    "shortTabs": { "preview": "Preview", "workspace": "Workspace", "log": "Log" },
+    "tabs": {
+      "workspace": "Slack workspace",
+      "log": "Execution log",
+      "preview": "Message preview"
+    }
+  },
+  "log": {
+    "initialized": "> System initialized. Ready for demo...",
+    "panelStateError": "Critical Error loading panel state: {{message}}",
+    "sessionLogError": "Critical Error loading session log: {{message}}",
+    "loadingConfig": "Loading config: {{filename}}...",
+    "configLoaded": "Config <b>{{name}}</b> loaded ({{count}} messages).",
+    "configLoadedPersonas": "Config <b>{{name}}</b> loaded ({{count}} messages, personas: {{personas}}).",
+    "configError": "Error loading config: {{message}}",
+    "configDownloadError": "Error downloading config: {{message}}",
+    "configRefreshError": "Config <b>{{name}}</b> was activated, but the panel couldn't refresh: {{message}}",
+    "triggeringNext": "Triggering NEXT...",
+    "sent": "Sent #{{id}} as <b>{{user}}</b>.",
+    "sentIn": "Sent #{{id}} as <b>{{user}}</b> in <b>#{{channel}}</b>.",
+    "sentNoUser": "Sent #{{id}}.",
+    "sendingNow": "Sending message #{{id}} now…",
+    "sentNow": "Sent #{{id}} as <b>{{user}}</b> (Send now).",
+    "sentNowIn": "Sent #{{id}} as <b>{{user}}</b> in <b>#{{channel}}</b> (Send now).",
+    "sentNowNoUser": "Sent #{{id}} (Send now).",
+    "sendNowFailed": "Send now failed for #{{id}}: {{message}}",
+    "onboardingSteps": "Running the {{count}} onboarding steps of #{{id}}…",
+    "onboardingDone": "Onboarding table #{{id}} completed.",
+    "skippingOnboarding": "Skipping remaining onboarding steps…",
+    "onboardingSkipped": "Skipped onboarding. Ready at #{{id}}.",
+    "awaitSkipped": "Await skipped (#{{id}}).",
+    "awaitSkippedIn": "Await skipped (#{{id}}) in <b>#{{channel}}</b>.",
+    "autoStart": "Starting AUTOMATIC send (1s between messages)...",
+    "autoChained": "<i>Next step is ⚡ Chained. Sending it in {{seconds}}s...</i>",
+    "autoPaused": "<i>Next step is ⚡ Chained, but chained steps are off — paused. Click Send Next to continue.</i>",
+    "noMore": "No more messages.",
+    "noMoreAuto": "No more messages. Automatic send finished.",
+    "undoingLast": "Undoing last sent message...",
+    "undone": "Undone: <b>#{{id}}</b> ({{user}}) — \"{{text}}\"",
+    "undoFailed": "Undo failed: {{message}}",
+    "resetCleaning": "Resetting scenario and removing demo messages from Slack...",
+    "resetRewinding": "Resetting scenario (keeping Slack messages)...",
+    "resetCleanDone": "Scenario reset. {{deleted}} message(s) removed from Slack.",
+    "resetDone": "Scenario reset to Beat 1. Slack messages kept.",
+    "resetWarnings": "Reset warnings: {{message}}",
+    "resetFailed": "Reset failed: {{message}}",
+    "startingFrom": "Starting from message {{beat}}...",
+    "startFromCleared": "{{deleted}} message(s) removed from Slack.",
+    "startFromWarnings": "Start from warnings: {{message}}",
+    "startFromFailed": "Start from failed: {{message}}",
+    "holdWaiting": "⏳ <b>{{label}}</b> <i>(Send Next to skip)</i>",
+    "holdWaitingKind": {
+      "mention": "⏳ <b>Waiting for a live mention…</b> <i>(Send Next to skip)</i>",
+      "question": "⏳ <b>Waiting for the answer…</b> <i>(Send Next to skip)</i>",
+      "button": "⏳ <b>Waiting for the button click…</b> <i>(Send Next to skip)</i>"
+    },
+    "holdCaught": {
+      "mention": "✅ Live mention caught.",
+      "question": "✅ Answer submitted.",
+      "button": "✅ Button clicked."
+    },
+    "error": "Error: {{message}}",
+    "setupStarting": "Triggering SETUP...",
+    "setupDone": "Setup History done ({{count}} messages).",
+    "setupFailed": "History setup failed: {{message}}",
+    "cleanStarting": "Cleaning demo content (ambient history preserved)...",
+    "cleanDone": "Clean demo done. {{deleted}} message(s) removed. Timeline reset.",
+    "cleanWarnings": "Clean demo warnings: {{message}}",
+    "cleanFailed": "Clean demo failed: {{message}}",
+    "wipeStarting": "Triggering FULL WIPE (deletes ALL messages incl. ambient history)...",
+    "wipeDone": "Full wipe complete (mode: {{mode}}). Channels cleaned and timeline restarted.",
+    "wipeFailed": "Full wipe failed: {{message}}",
+    "stateRefreshFailed": "Action succeeded, but the panel couldn't refresh: {{message}}"
+  },
+  "workspace": {
+    "panelLabel": "Connected Slack workspace",
+    "actionsLabel": "Workspace actions",
+    "placeholderName": "Slack workspace",
+    "cancel": "Cancel",
+    "setup": {
+      "button": "Setup history",
+      "ready": "History set up",
+      "missingTitle": "Demo history is not set up",
+      "missingDescription": "Set up the existing conversation before running the demo.",
+      "readyTitle": "Demo history is ready",
+      "readyDescription": "The existing conversation has been set up successfully.",
+      "title": "Setup history",
+      "description": "Seed the past-context messages that make the workspace look lived-in before the demo begins — every step flagged as history is sent in order.",
+      "confirm": "Seed history",
+      "seeding": "Seeding…",
+      "empty": "This scenario has no history messages.",
+      "unknownUser": "Unknown",
+      "noText": "(no text)",
+      "error": "History setup failed",
+      "errorDetail": "History setup failed: {{message}}"
+    },
+    "clean": {
+      "button": "Clean demo",
+      "title": "Clean demo",
+      "body": "This clears the <strong>{{count}}</strong> message(s) sent during this session and rewinds the run to the top. Seeded <strong>history</strong> stays in place.",
+      "confirm": "Clean demo",
+      "working": "Cleaning…",
+      "success": "Demo cleaned successfully.",
+      "error": "Clean demo failed",
+      "errorDetail": "Clean demo failed: {{message}}"
+    },
+    "wipe": {
+      "button": "Full wipe",
+      "title": "Full wipe — reset everything",
+      "body": "This deletes <strong>every</strong> message in all demo channels — including seeded ambient history. This cannot be undone.",
+      "typeLabel": "Type <strong>WIPE</strong> to confirm",
+      "confirm": "Delete everything",
+      "working": "Wiping…",
+      "success": "Full wipe completed successfully.",
+      "error": "Full wipe failed",
+      "errorDetail": "Full wipe failed: {{message}}"
+    }
+  },
+  "messagePreview": {
+    "label": "Next message preview",
+    "loading": "Loading the next message…",
+    "error": "Couldn't load the demo: {{message}}",
+    "completed": "All messages have been sent.",
+    "unknownSender": "Unknown sender",
+    "delay": "{{seconds}}s",
+    "channel": "in {{channel}}",
+    "truncated": "Long message · Preview truncated",
+    "viewFull": "View full message",
+    "onboardingUpdate": "Updates the onboarding table",
+    "question": {
+      "ownAnswer": "Write your own answer…",
+      "submit": "Submit"
+    },
+    "onboarding": {
+      "title": "Supplier Onboarding: {{supplier}}",
+      "initiatedBy": "Initiated By:",
+      "supplierId": "Supplier ID:",
+      "region": "Region:",
+      "via": "via @{{agent}}",
+      "phase": {
+        "in_progress": "🔄 IN PROGRESS | Step {{step}} of {{total}}",
+        "stalled": "⚠️ ACTION REQUIRED | Step {{step}} of {{total}}",
+        "complete": "✅ ONBOARDING COMPLETE | Step {{total}} of {{total}}"
+      },
+      "status": {
+        "pending": "Pending",
+        "in_progress": "In progress",
+        "complete": "Complete",
+        "error": "Needs action"
+      }
+    }
+  },
+  "demoPicker": {
+    "activeDemo": "Active demo",
+    "noDemo": "No demo loaded",
+    "stats": "{{messages}} messages · {{channels}} channels",
+    "change": "Change demo…",
+    "changeNamed": "Change demo · {{name}}",
+    "title": "Change active demo",
+    "description": "Choose the demo you want to run.",
+    "search": "Search demos",
+    "noResults": "No demos match “{{query}}”.",
+    "noDemos": "No demos available.",
+    "loading": "Loading demos…",
+    "loadFailed": "Couldn't load demos: {{message}}",
+    "current": "CURRENT",
+    "cancel": "Cancel",
+    "switch": "Switch to this demo",
+    "switching": "Switching…",
+    "switchFailed": "Couldn't switch demo: {{message}}",
+    "refreshFailed": "The demo was switched, but the panel couldn't refresh: {{message}}"
+  },
+  "config": {
+    "download": "Download config",
+    "downloadHint": "Download the scenario JSON file",
+    "downloadError": "Couldn't download the config: {{message}}"
+  },
+  "edit": {
+    "timelineTitle": "Demo timeline",
+    "manage": "Manage",
+    "filenameLabel": "Current JSON configuration file",
+    "messageCount_one": "{{count}} message",
+    "messageCount_other": "{{count}} messages",
+    "channelCount_one": "{{count}} channel",
+    "channelCount_other": "{{count}} channels"
+  },
+  "presenter": {
+    "mode": "Presenter Mode",
+    "developerMode": "Developer Mode",
+    "shortcut": "P",
+    "enterHint": "Switch to Presenter Mode (P)",
+    "developerHint": "Switch to Developer Mode (P)"
+  },
+  "runner": {
+    "label": "Run the demo",
+    "title": "Beat {{current}} of {{total}}",
+    "finishedTitle": "Scenario finished",
+    "finishedDescription": "{{completed}} of {{total}} beats completed. Nothing left to send.",
+    "progress": "{{sent}} / {{total}}",
+    "position": "Message {{current}} of {{total}}",
+    "noMessages": "No messages",
+    "part": "Part {{current}} of {{total}}",
+    "sendNext": "Send next message",
+    "sendHint": "Space or → to send",
+    "showNextUpdate": "Send next update",
+    "update": "Update {{current}} of {{total}}",
+    "sending": "Sending…",
+    "skip": "Skip to next beat",
+    "skipping": "Skipping…",
+    "undo": "Undo last message",
+    "undoShort": "Undo last",
+    "undoShortcut": "⌘Z",
+    "elapsedLabel": "Elapsed show time {{time}}",
+    "logPeek": "Log",
+    "sendAutomatically": "Send automatically",
+    "includeChained": "Include chained steps",
+    "includeChainedHint": "Chained steps (⚡) fire themselves after the step before them, so a cascade runs as one block. Turn this off to pause on each chained step and advance it yourself with <b>Send next message</b>.",
+    "reset": {
+      "button": "Reset run",
+      "title": "Reset run?",
+      "description": "Return to step 1. History messages are kept.",
+      "removeLabel": "Remove demo messages from Slack",
+      "removeHint": "Remove messages sent during this run from Slack. History messages stay.",
+      "cancel": "Cancel",
+      "confirm": "Reset run",
+      "working": "Resetting…",
+      "errorDetail": "Reset failed: {{message}}"
+    },
+    "status": {
+      "ready": "Ready",
+      "sending": "Sending",
+      "skipping": "Skipping",
+      "undoing": "Undoing",
+      "resetting": "Resetting",
+      "waiting": "Waiting",
+      "failed": "Failed",
+      "finished": "Finished"
+    },
+    "hold": {
+      "mention": "Waiting for a live mention…",
+      "question": "Waiting for the answer…",
+      "button": "Waiting for the button click…"
+    },
+    "errors": {
+      "send": "Couldn't send the next message: {{message}}",
+      "undo": "Couldn't undo the last message: {{message}}",
+      "refresh": "The action finished, but the panel couldn't refresh: {{message}}",
+      "sendNow": "Couldn't send the message now: {{message}}",
+      "reset": "Couldn't reset the scenario: {{message}}",
+      "skip": "Couldn't skip onboarding: {{message}}",
+      "startFrom": "Couldn't start from this message: {{message}}"
+    },
+    "previewTitle": "Previewing beat {{current}} of {{total}}",
+    "jump": {
+      "label": "Jump to message",
+      "submit": "Jump",
+      "startFrom": "Start from here",
+      "back": "Back to current",
+      "hint": "Jump previews a message in the timeline and preview tab without changing the run position. Start from here resets the run position and sends the selected message."
+    },
+    "startFrom": {
+      "title": "Start from message {{number}}?",
+      "description": "The scenario will restart from this message. Previously sent messages will remain in Slack unless you choose to remove them.",
+      "removeLabel": "Remove previously sent messages from this point onward",
+      "cancel": "Cancel",
+      "confirm": "Start from here"
+    }
+  },
+  "timeline": {
+    "title": "Demo timeline",
+    "label": "Demo timeline",
+    "defaultChannel": "Timeline",
+    "historyLegend": "Preloaded messages",
+    "historyHint": "Added to Slack by Setup history before the demo begins.",
+    "messages_one": "{{count}} message",
+    "messages_other": "{{count}} messages",
+    "allSent": "All messages sent.",
+    "current": "Up next",
+    "currentFlag": "CURRENT",
+    "nextFlag": "NEXT",
+    "completedCount": "{{count}} completed",
+    "skippedCount": "{{count}} skipped",
+    "doneFallback": "{{count}} done",
+    "moreMessages_one": "{{count}} more message",
+    "moreMessages_other": "{{count}} more messages",
+    "delay": "{{seconds}}s",
+    "delayHint": "Waits {{seconds}}s before sending this message.",
+    "trigger": {
+      "start": "auto-fires at the start",
+      "click": "auto-fires after the click",
+      "invite": "auto-fires after the invite",
+      "codeChannel": "auto-fires after {{user}}’s previous step",
+      "message": "auto-fires after {{user}}’s message",
+      "agent": "the agent"
+    },
+    "role": {
+      "app": "App",
+      "agent": "Agent"
+    },
+    "titleFallback": {
+      "invite": "Invite to channel",
+      "await_mention": "Awaiting a live message",
+      "codeChannel": "Code agent",
+      "question": "Question",
+      "message": "Message"
+    },
+    "summary": {
+      "invite_one": "{{count}} person self-joins the channel",
+      "invite_other": "{{count}} people self-join the channel",
+      "await_mention": "Holds for a live mention of {{user}}",
+      "question": "{{user}} posts an AskUserQuestion card",
+      "button": "{{user}} posts a button",
+      "buttonLabel": "Button: {{label}}",
+      "code_channel_stream": "{{user}} streams a thinking block",
+      "code_channel_create": "{{user}} opens a code channel",
+      "code_channel_canvas": "{{user}} shares a canvas",
+      "code_channel_diff": "{{user}} shares a code diff",
+      "code_channel_view": "{{user}} shares a live preview",
+      "code_channel_properties": "{{user}} updates the session",
+      "image": "{{user}} uploads an image",
+      "onboarding_table": "{{user}} posts an onboarding table",
+      "other": "{{user}} — {{type}}",
+      "agent": "The agent"
+    },
+    "sending": "Sending",
+    "typedLive": "Typed live",
+    "typedLiveInSlack": "Typed live in Slack",
+    "typedLiveInstruction": "Send next skips this step. The demo driver types this message directly in Slack.",
+    "typedLiveHint": "The demo driver types this message directly in Slack. Send next skips this step.",
+    "bypassed": "Skipped",
+    "bypassedHint": "Start from jumped over this message. Send next passes over it, but you can still send it with Send now.",
+    "chained": "Chained",
+    "replyTo": "in thread of {{beat}}",
+    "expectedHold": {
+      "answer": "Holds for answer",
+      "click": "Holds for click"
+    },
+    "expectedHoldHint": {
+      "answer": "After this posts, the flow waits for the Submit in Slack, or Send next to skip.",
+      "click": "After this posts, the flow waits for the button click in Slack, or Send next to skip."
+    },
+    "waiting": {
+      "mention": "Waiting for mention",
+      "question": "Waiting for answer",
+      "button": "Waiting for click"
+    },
+    "sendNow": "Send now",
+    "sendingNow": "Sending…",
+    "previewMessage": "Preview message {{beat}}",
+    "chainedCount_one": "1 chained message",
+    "chainedCount_other": "{{count}} chained messages",
+    "sentLabel": "Sent"
+  }
+}

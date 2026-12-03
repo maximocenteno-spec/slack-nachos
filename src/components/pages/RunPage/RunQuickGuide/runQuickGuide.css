@@ -1,0 +1,38 @@
+.slack-inspired .run-quick-guide { margin-bottom: 16px; padding: 18px 20px 16px; border: 1px solid #e4dce9; border-top: 3px solid #896394; border-radius: 10px; background: #fff; color: #1d1c1d; scroll-margin-top: 12px; }
+.run-quick-guide-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.run-quick-guide-heading h2 { margin: 0; font-size: 18px; line-height: 25px; color: #4a154b; }
+.run-quick-guide-heading button { display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 5px; background: transparent; color: #81718a; font: inherit; font-size: 13px; padding: 4px; cursor: pointer; }
+.run-quick-guide-heading button:hover { background: #f2edf5; color: #4a154b; }
+.run-quick-guide-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; list-style: none; padding: 0; margin: 0; }
+.run-quick-guide-steps li { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
+.run-guide-number { display: grid; place-items: center; width: 28px; height: 28px; flex-shrink: 0; border-radius: 7px; background: #f1eaf5; color: #745181; font-size: 13px; font-weight: 600; }
+.run-quick-guide-steps h3 { margin: 2px 0 6px; font-size: 15px; line-height: 22px; }
+.run-quick-guide-steps p, .run-quick-guide-tip p { margin: 0; font-size: 14px; line-height: 1.6; color: #706773; }
+.run-quick-guide-steps strong, .run-quick-guide-tip strong { color: #57465f; font-weight: 600; }
+.run-quick-guide-tip { display: flex; align-items: flex-start; gap: 8px; border-top: 1px solid #eee8f2; padding-top: 12px; margin-top: 16px; }
+.run-quick-guide-tip > svg { margin-top: 3px; flex-shrink: 0; color: #8b7495; }
+.slack-inspired .run-guide-link { display: inline-flex; align-items: center; gap: 5px; border: 0; background: transparent; color: #7b5c88; font: inherit; font-size: 12px; white-space: nowrap; cursor: pointer; padding: 4px; border-radius: 4px; }
+.slack-inspired .run-guide-link:hover { background: #f2edf5; color: #4a154b; }
+@media (max-width:1050px) {
+  .run-quick-guide-steps { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .run-quick-guide-heading { margin-bottom: 14px; }
+  .run-quick-guide-steps h3 { margin-bottom: 3px; }
+}
+
+.quick-guide-intro { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.quick-guide-illustration { display: block; width: 112px; height: 69px; flex-shrink: 0; }
+.run-quick-guide-heading { margin-bottom: 16px; }
+@media (max-width:540px) {
+  .quick-guide-illustration { width: 78px; height: 48px; }
+  .quick-guide-intro { gap: 8px; }
+  .run-quick-guide-heading { gap: 8px; }
+}
+
+/* Each explainer gets a compact scene above its numbered instructions. */
+.run-quick-guide-steps li { flex-direction: column; gap: 10px; }
+.quick-guide-step-art { display: block; width: 112px; height: 69px; flex-shrink: 0; }
+.quick-guide-step-copy { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
+@media (max-width:1050px) {
+  .run-quick-guide-steps { gap: 18px; }
+  .quick-guide-step-art { width: 96px; height: 59px; }
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Slack Demo Control</title>
+  <desc id="desc">A rounded white S interlocked with an emerald green D on aubergine.</desc>
+  <rect width="128" height="128" rx="26" fill="#4a154b"/>
+  <path fill="#00a36c" d="M63 39h16c24 0 36 14 36 33S101 108 79 108H56l7-15h16c13 0 20-8 20-21S92 54 79 54H58Z"/>
+  <path fill="#fff" d="M78 24H53C33 24 23 36 23 50c0 14 10 21 26 24l12 2c8 2 11 4 11 8 0 6-6 10-16 10-11 0-20-4-27-10l-9 12c9 9 21 13 35 13 21 0 34-11 34-27 0-14-9-21-26-25l-12-2c-8-2-11-4-11-8 0-6 5-9 14-9h18Z"/>
+</svg>
