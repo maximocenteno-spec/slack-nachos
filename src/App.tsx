@@ -2,6 +2,7 @@ import { useEffect, lazy, Suspense } from 'react';
 import { Navigate, RouterProvider, createHashRouter } from 'react-router';
 import AppLayout, { type AppRouteHandle } from './components/layout/AppLayout/AppLayout';
 const EditPage = lazy(() => import('./components/pages/EditPage/EditPage')); 
+import LoginPage from './components/pages/LoginPage/LoginPage';
 import RunPage from './components/pages/RunPage/RunPage';
 import RunRightPanel from './components/pages/RunPage/RunRightPanel/RunRightPanel';
 import { ROUTES } from './routes';
@@ -11,6 +12,7 @@ import { useScenarioStore } from './stores/scenarioStore';
 const runHandle: AppRouteHandle = { rightPanel: <RunRightPanel /> };
 
 const router = createHashRouter([
+  { path: ROUTES.login, element: <LoginPage /> },
   {
     element: <AppLayout theme="ocean" />,
     children: [

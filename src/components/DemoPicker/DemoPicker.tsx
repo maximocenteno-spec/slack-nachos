@@ -5,6 +5,7 @@ import { useScenarioStore } from '../../stores/scenarioStore';
 import { scenarioStats } from '../../utils/scenario';
 import Button from '../common/buttons/Button/Button';
 import Icon from '../common/Icon/Icon';
+import Tooltip from '../common/Tooltip/Tooltip';
 import DemoPickerModal from './DemoPickerModal/DemoPickerModal';
 import styles from './DemoPicker.classes';
 
@@ -37,20 +38,20 @@ const DemoPicker = () => {
       </section>
 
       <div className={styles.compact}>
+        <Tooltip label="Switch demo" placement="right" offset={0} anchorSelector="[data-sidebar]">
         <Button
           ref={triggerRef}
           className="rail-nav-button"
           aria-haspopup="dialog"
           aria-expanded={open}
-          title="Switch demo"
           variant="simple"
           aria-label={t('demoPicker.changeNamed', { name })}
           disabled={runPending}
           onClick={openPicker}
         >
           <span className="rail-nav-icon"><Icon name="switch" size="md" /></span>
-          <span className="rail-nav-label">Demos</span>
         </Button>
+        </Tooltip>
       </div>
 
       {open && <DemoPickerModal open onClose={() => { setOpen(false); triggerRef.current?.focus(); }} />}

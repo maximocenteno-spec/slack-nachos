@@ -9,7 +9,7 @@ export interface SidebarProps {
 }
 
 const Sidebar = ({ compact = false }: SidebarProps) => (
-  <aside className={classNames(styles.sidebar, compact && styles.compact)} aria-label="Application sidebar">
+  <aside className={classNames(styles.sidebar, compact && styles.compact)} aria-label="Application sidebar" data-sidebar>
     <Logo compact={compact} />
     <div className="sidebar-bottom-controls">
       <DemoPicker />

@@ -11,6 +11,7 @@ export interface TooltipProps {
   placement?: TooltipPlacement;
   variant?: TooltipVariant;
   offset?: number;
+  anchorSelector?: string;
   children: ReactNode;
 }
 
@@ -39,7 +40,7 @@ const anchorPoint = (rect: DOMRect, placement: TooltipPlacement): Point => {
   }
 };
 
-const Tooltip = ({ label, placement = 'top', variant = 'default', offset, children }: TooltipProps) => {
+const Tooltip = ({ label, placement = 'top', variant = 'default', offset, anchorSelector, children }: TooltipProps) => {
   const wrapperRef = useRef<HTMLSpanElement>(null);
   const timerRef = useRef<number | undefined>(undefined);
   const [position, setPosition] = useState<Position | null>(null);
@@ -54,8 +55,12 @@ const Tooltip = ({ label, placement = 'top', variant = 'default', offset, childr
     timerRef.current = window.setTimeout(() => {
       const trigger = wrapperRef.current?.firstElementChild;
       if (!trigger) return;
+      const point = anchorPoint(trigger.getBoundingClientRect(), placement);
+      const edge = anchorSelector ? trigger.closest(anchorSelector)?.getBoundingClientRect() : null;
+      if (edge && placement === 'right') point.x = edge.right;
+      if (edge && placement === 'left') point.x = edge.left;
       setPosition({
-        ...anchorPoint(trigger.getBoundingClientRect(), placement),
+        ...point,
         container: trigger.closest('dialog') ?? document.body,
       });
     }, SHOW_DELAY_MS);

@@ -1,4 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
+import { useNavigate } from 'react-router';
+import { ROUTES } from '../../../routes';
 import Icon from '../../common/Icon/Icon';
 
 type Profile = { id: string; name: string };
@@ -12,6 +14,7 @@ const initial = (): Profiles => {
   return { profiles: [{ id: 'john-smith', name: 'John Smith' }], activeId: 'john-smith' };
 };
 export default function ProfileSwitcher() {
+  const navigate = useNavigate();
   const [state, setState] = useState(initial);
   const [open, setOpen] = useState(false);
   const [view, setView] = useState<'account' | 'switch'>('account');
@@ -38,7 +41,6 @@ export default function ProfileSwitcher() {
     <button type="button" className="sidebar-profile-button" onClick={() => { cancelClose(); popup.current?.showPopover(); }}
       aria-label={signedOut ? 'Sign in' : `Account · ${active.name}`} aria-haspopup="dialog" aria-expanded={open} aria-controls={id}>
       <span className="sidebar-profile-avatar">{signedOut ? '—' : initials}</span>
-      <Icon name="chevron-down" size="sm" />
     </button>
     <div ref={popup} id={id} popover="auto" role="dialog" aria-label="App account"
       className="sidebar-profile-popover" onMouseEnter={cancelClose} onMouseLeave={scheduleClose}
@@ -46,9 +48,9 @@ export default function ProfileSwitcher() {
       {view === 'account' ? <>
         <div className="sidebar-account-heading"><strong>{signedOut ? 'Signed out' : active.name}</strong><span>{signedOut ? 'Choose a user to sign in to this prototype.' : 'App account'}</span></div>
         <div className="sidebar-profile-list">
-          <button type="button" onClick={() => setView('switch')}>{signedOut ? 'Sign in' : 'Switch user'}<Icon name="chevron-down" size="sm" /></button>
+          <button type="button" onClick={() => { if (signedOut) { popup.current?.hidePopover(); void navigate(ROUTES.login); } else setView('switch'); }}>{signedOut ? 'Sign in' : 'Switch user'}<Icon name="chevron-down" size="sm" /></button>
           {!signedOut && <button type="button" onClick={() => {
-            sessionStorage.setItem(`${KEY}.signed-out`, 'true'); setSignedOut(true); popup.current?.hidePopover();
+            sessionStorage.setItem(`${KEY}.signed-out`, 'true'); setSignedOut(true); popup.current?.hidePopover(); void navigate(ROUTES.login);
           }}>Log out</button>}
         </div>
       </> : <>

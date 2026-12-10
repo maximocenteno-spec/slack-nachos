@@ -1,4 +1,4 @@
-# Slack Demo Control
+# Slack N.A.C.H.O.S.
 
 An editable React prototype for building and presenting Slack demos. Includes Presenter, Developer, and Edit views, a message timeline, conversation previews, and playback controls.
 
@@ -13,6 +13,7 @@ npm run dev
 
 Open [the prototype](http://127.0.0.1:5174/#/run). The app uses port **5174**.
 
+- **Sign in:** Open `#/login` for the styled sign-in prototype, or use **Log out** from the sidebar account menu. Company sign-in is simulated; the email-code preview accepts **123456** and sends no email.
 - **Presenter:** Run the demo with optional side-by-side conversation preview.
 - **Developer:** Inspect messages, workspace actions, and the execution log. Press **P** to switch between Presenter and Developer.
 - **Edit:** Edit individual demo and preloaded messages, preview changes, reorder messages, and review edit history.
