@@ -53,7 +53,7 @@ Some message content references remote images, which may depend on their origina
 | `src/styles/slack-inspired.css` | Visual refinements and responsive layouts |
 | `src/styles/inspector-tabs.css` | Shared Developer/Edit inspector styling |
 | `src/i18n/locales/en.json` | Interface copy |
-| `public/logo/` | Logo assets; sidebar currently uses `scp-logo-periwinkle.png` |
+| `public/logo/` | Logo assets; sidebar currently uses `slack-nachos.svg` |
 | `shared/rules.ts` | Shared playback rules |
 
 The original styles retain generated selector names in `src/styles/reference.css`; adjacent `*.classes.ts` files map component names to those selectors.

@@ -59,7 +59,7 @@ export default function LoginPage() {
   return <main className="login-page slack-inspired" data-theme="ocean">
     <div className="login-background" aria-hidden="true" />
     <div className="login-content">
-      <header className="login-brand"><img src="/logo/scp-logo-periwinkle.png" alt="" /><div><h1>Slack N.A.C.H.O.S.</h1><span>Build and present Slack demos.</span></div></header>
+      <header className="login-brand"><img src="/logo/slack-nachos.svg" alt="" /><div><h1>Slack N.A.C.H.O.S.</h1><span>Build and present Slack demos.</span></div></header>
       <section className="login-card" aria-label={step === 'email' ? 'Sign in' : undefined} aria-labelledby={step === 'code' ? 'login-title' : undefined}>
         <header className="login-heading">{step === 'code' && <h2 id="login-title">Check your sign-in code</h2>}
           <p>{step === 'code' ? <>Continue with <strong>{email}</strong>.</> : <>Sign in with your <strong>@salesforce.com</strong> account.</>}</p>
