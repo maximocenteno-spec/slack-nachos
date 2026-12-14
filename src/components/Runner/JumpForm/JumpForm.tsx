@@ -61,16 +61,26 @@ const JumpForm = ({
     <div className="developer-jump-form" role="group" aria-label="Preview a message">
       <label className="developer-inspect-field">
         <span>Preview message</span>
-        <select className="developer-message-select" aria-label="Message to preview" value={messageNumber ?? ''}
-          disabled={disabled || total === 0} onChange={event => {
-            const number = Number(event.target.value);
-            if (!disabled && number >= 1 && number <= total) onJump(number - 1);
-          }}>
-          <option value="" disabled>—</option>
-          {Array.from({ length: total }, (_, index) => <option key={index} value={index + 1}>{index + 1}</option>)}
-        </select>
+        <input className="developer-message-input" aria-label="Message number to preview" type="number"
+          inputMode="numeric" min={1} max={total} step={1} value={value} disabled={disabled || total === 0}
+          onChange={event => {
+            const nextValue = event.target.value;
+            setValue(nextValue);
+            const number = Number(nextValue);
+            if (!disabled && nextValue !== '' && Number.isInteger(number) && number >= 1 && number <= total)
+              onJump(number - 1);
+          }}
+          onBlur={() => {
+            if (!valid) setValue(messageNumber == null ? '' : String(messageNumber));
+          }}
+          onKeyDown={event => {
+            if (event.key === 'Enter') {
+              event.preventDefault();
+              if (!disabled && valid) onJump(beat - 1);
+            }
+          }} />
       </label>
-      <Tooltip label="Choose a message to preview it without moving playback. Run from here starts playback at the selected message." variant="rich">
+      <Tooltip label="Enter a message number to preview it without moving playback. Run from here starts playback at the selected message." variant="rich">
         <button className="developer-inspect-help" type="button" aria-label="About previewing messages"><Icon name="info" size="sm" /></button>
       </Tooltip>
       <Button variant="simple" size="sm" disabled={disabled || !startable}
