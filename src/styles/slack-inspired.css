@@ -943,6 +943,7 @@
 
 .runner-skip-tooltip { display: inline-flex; }
 .runner-skip-tooltip > button:disabled { pointer-events: none; }
+.runner-skip-tooltip:has(> button:disabled) { cursor: not-allowed; }
 .slack-inspired[data-layout] .developer-runner-navigation .developer-runner-secondary-controls .runner-skip-tooltip > button { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; width: 76px; min-width: 76px; height: 32px; min-height: 32px; padding: 4px 8px; gap: 6px; }
 
 .runner-skip-help { box-sizing: border-box; width: max-content; max-width: min(260px, calc(100vw - 24px)); padding: 10px 12px; }
