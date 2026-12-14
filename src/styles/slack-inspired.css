@@ -846,3 +846,25 @@
 .slack-inspired .sidebar-profile-avatar { width: 36px; height: 36px; flex-shrink: 0; border-radius: 9px; font-size: 14px; }
 .slack-inspired .sidebar-profile-button > svg { width: 10px; height: 10px; }
 
+
+/* One compact banner across Presenter, Developer, and Edit. */
+.slack-inspired[data-theme] { --sdc-topbar-height: 64px; }
+.slack-inspired .run-header { gap: 12px; }
+.slack-inspired .header-demo-avatar { width: 36px; height: 36px; border-radius: 9px; font-size: 14px; }
+.slack-inspired .header-demo-switcher, .slack-inspired .header-demo-renaming { gap: 10px; padding-block: 4px; }
+.slack-inspired .header-demo-copy { gap: 1px; }
+.slack-inspired .header-demo-name { font-size: 18px; line-height: 23px; }
+.slack-inspired .header-demo-meta { font-size: 11px; line-height: 15px; }
+.slack-inspired .header-demo-title-input { font-size: 18px; line-height: 23px; }
+.slack-inspired .header-mode-switch { padding: 3px; gap: 2px; }
+.slack-inspired .header-mode-switch > button { padding: 6px 12px; font-size: 12px; line-height: 20px; }
+.slack-inspired .header-page-illustration-left { height: 64px; }
+@media (max-width:1050px) {
+  .slack-inspired[data-theme] { --sdc-topbar-height: 112px; }
+  .slack-inspired .run-header { gap: 8px; }
+}
+@media (max-width:540px) {
+  .slack-inspired[data-theme] { --sdc-topbar-height: 148px; }
+  .slack-inspired .header-demo-name { font-size: 17px; line-height: 22px; }
+  .slack-inspired .header-mode-switch > button { padding-inline: 10px; }
+}
