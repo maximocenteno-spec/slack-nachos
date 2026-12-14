@@ -940,3 +940,9 @@
 .slack-inspired[data-layout] .developer-runner-navigation .developer-message-select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='m3 4.5 3 3 3-3' stroke='%236d5973' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; background-size: 12px 12px; }
 
 .slack-inspired[data-layout] .developer-runner-navigation .developer-jump-form > .developer-inspect-field { gap: 12px; }
+
+.runner-skip-tooltip { display: inline-flex; }
+.runner-skip-tooltip > button:disabled { pointer-events: none; }
+.slack-inspired[data-layout] .developer-runner-navigation .developer-runner-secondary-controls .runner-skip-tooltip > button { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; width: 76px; min-width: 76px; height: 32px; min-height: 32px; padding: 4px 8px; gap: 6px; }
+
+.runner-skip-help { box-sizing: border-box; width: max-content; max-width: min(260px, calc(100vw - 24px)); padding: 10px 12px; }

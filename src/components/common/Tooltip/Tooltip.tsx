@@ -8,6 +8,7 @@ export type TooltipVariant = 'default' | 'rich';
 
 export interface TooltipProps {
   label: ReactNode;
+  tooltipClassName?: string;
   placement?: TooltipPlacement;
   variant?: TooltipVariant;
   offset?: number;
@@ -40,7 +41,7 @@ const anchorPoint = (rect: DOMRect, placement: TooltipPlacement): Point => {
   }
 };
 
-const Tooltip = ({ label, placement = 'top', variant = 'default', offset, anchorSelector, children }: TooltipProps) => {
+const Tooltip = ({ label, tooltipClassName, placement = 'top', variant = 'default', offset, anchorSelector, children }: TooltipProps) => {
   const wrapperRef = useRef<HTMLSpanElement>(null);
   const timerRef = useRef<number | undefined>(undefined);
   const [position, setPosition] = useState<Position | null>(null);
@@ -98,7 +99,7 @@ const Tooltip = ({ label, placement = 'top', variant = 'default', offset, anchor
         createPortal(
           <span
             role="tooltip"
-            className={classNames(styles.tooltip, styles[variant], styles[placement])}
+            className={classNames(styles.tooltip, styles[variant], styles[placement], tooltipClassName)}
             style={{ left: position.x, top: position.y, ...(offset != null ? { '--tooltip-offset': `${offset}px` } : {}) } as CSSProperties}
           >
             {label}

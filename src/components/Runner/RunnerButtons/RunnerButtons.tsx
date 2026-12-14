@@ -38,14 +38,13 @@ export const SkipButton = ({ model, alwaysVisible = false, compact = false, icon
       size="lg"
       leadingIcon="skip"
       disabled={!model.showSkip || !model.canSkip}
-      title={compact && !iconOnly ? t('runner.skip') : undefined}
       aria-label={compact || iconOnly ? t('runner.skip') : undefined}
       onClick={model.skipOnboarding}
     >
       {!iconOnly && (model.pending === 'skip' ? t('runner.skipping') : compact ? 'Skip' : t('runner.skip'))}
     </Button>
   );
-  return iconOnly ? <Tooltip label={t('runner.skip')}><span className="runner-utility-tooltip">{button}</span></Tooltip> : button;
+  return <Tooltip label="Skip is available for multi-step messages." variant="rich" tooltipClassName="runner-skip-help"><span className={iconOnly ? 'runner-utility-tooltip' : 'runner-skip-tooltip'}>{button}</span></Tooltip>;
 };
 
 export const UndoButton = ({ model, short = false, compact = false, iconOnly = false }: RunnerButtonProps & { short?: boolean; compact?: boolean; iconOnly?: boolean }) => {
