@@ -3,11 +3,13 @@ import styles from './Icon.classes';
 
 export type IconName =
   | 'play'
+  | 'pause'
   | 'edit'
   | 'eraser'
   | 'clock'
   | 'trash'
   | 'arrow-right'
+  | 'arrow-left'
   | 'undo'
   | 'reset'
   | 'skip'
@@ -54,6 +56,7 @@ const GLYPHS: Record<IconName, ReactNode> = {
     <rect x="2" y="5" width="20" height="14" rx="2" />
     <path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M7 16h10" />
   </>,
+  pause: <><path d="M8 5v14M16 5v14" strokeWidth={3} /></>,
   play: <path d="M7 5.5v13l11-6.5z" />,
   edit: (
     <>
@@ -79,6 +82,12 @@ const GLYPHS: Record<IconName, ReactNode> = {
       <path d="M9 7V5h6v2" />
       <path d="M6 7l1 13h10l1-13" />
       <path d="M10 11v6M14 11v6" />
+    </>
+  ),
+  'arrow-left': (
+    <>
+      <path d="M20 12H5" />
+      <path d="M11 6l-6 6 6 6" />
     </>
   ),
   'arrow-right': (

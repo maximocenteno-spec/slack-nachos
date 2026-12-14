@@ -15,7 +15,7 @@ Open [the prototype](http://127.0.0.1:5174/#/run). The app uses port **5174**.
 
 - **Sign in:** Open `#/login` for the styled sign-in prototype, or use **Log out** from the sidebar account menu. Company sign-in is simulated; the email-code preview accepts **123456** and sends no email.
 - **Presenter:** Run the demo with optional side-by-side conversation preview.
-- **Developer:** Inspect messages, workspace actions, and the execution log. Press **P** to switch between Presenter and Developer.
+- **Developer:** Inspect messages, workspace actions, and the execution log. The compact playback toolbar keeps Send next and Auto-play/Pause prominent. A full-width lip above the runner holds a Preview message dropdown that previews immediately, a separate Run from here action, and equally sized labeled Undo/Skip controls. The main runner keeps status/message count on the left and full-size Send next/Auto-play controls on the right. Back to current appears when inspecting a different message. Message/update position and status remain visible; the Developer bar omits progress segments. Preview inspects a message without moving playback; Run from here moves playback and sends the chosen message. Skip is disabled when it does not apply. Automatic playback has a short gap between sends; Pause stops after the current send and cancels any remaining automatic gap. Press **P** to switch between Presenter and Developer.
 - **Edit:** Edit individual demo and preloaded messages, preview changes, reorder messages, and review edit history.
 
 ## Production build

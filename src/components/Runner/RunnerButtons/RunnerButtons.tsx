@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import Button from '../../common/buttons/Button/Button';
 import type { RunnerModel } from '../useRunnerModel';
 import styles from '../Runner.classes';
+import Tooltip from '../../common/Tooltip/Tooltip';
 
 export const SEND_BUTTON_ID = 'runner-send-next';
 
@@ -25,38 +26,45 @@ export const SendNextButton = ({
   </Button>
 );
 
-export const SkipButton = ({ model }: RunnerButtonProps) => {
+export const SkipButton = ({ model, alwaysVisible = false, compact = false, iconOnly = false }: RunnerButtonProps & { alwaysVisible?: boolean; compact?: boolean; iconOnly?: boolean }) => {
   const { t } = useTranslation();
-  if (!model.showSkip) return null;
+  if (!model.showSkip && !alwaysVisible) return null;
 
-  return (
+  const button = (
     <Button
-      className={styles.skip}
+      className={`${styles.skip}${iconOnly ? ' runner-utility-icon' : ''}`}
       variant="outlined"
       color="primary"
       size="lg"
       leadingIcon="skip"
-      disabled={!model.canSkip}
+      disabled={!model.showSkip || !model.canSkip}
+      title={compact && !iconOnly ? t('runner.skip') : undefined}
+      aria-label={compact || iconOnly ? t('runner.skip') : undefined}
       onClick={model.skipOnboarding}
     >
-      {model.pending === 'skip' ? t('runner.skipping') : t('runner.skip')}
+      {!iconOnly && (model.pending === 'skip' ? t('runner.skipping') : compact ? 'Skip' : t('runner.skip'))}
     </Button>
   );
+  return iconOnly ? <Tooltip label={t('runner.skip')}><span className="runner-utility-tooltip">{button}</span></Tooltip> : button;
 };
 
-export const UndoButton = ({ model, short = false }: RunnerButtonProps & { short?: boolean }) => {
+export const UndoButton = ({ model, short = false, compact = false, iconOnly = false }: RunnerButtonProps & { short?: boolean; compact?: boolean; iconOnly?: boolean }) => {
   const { t } = useTranslation();
 
-  return (
+  const button = (
     <Button
+      className={iconOnly ? 'runner-utility-icon' : undefined}
       variant="outlined"
       size="lg"
       leadingIcon="undo"
       disabled={!model.canUndo}
+      title={compact && !iconOnly ? t('runner.undo') : undefined}
+      aria-label={compact || iconOnly ? t('runner.undo') : undefined}
       onClick={model.undo}
     >
-      {short ? t('runner.undoShort') : t('runner.undo')}
-      <kbd className={styles.shortcut}>{t('runner.undoShortcut')}</kbd>
+      {!iconOnly && <>{compact ? 'Undo' : short ? t('runner.undoShort') : t('runner.undo')}
+      <kbd className={styles.shortcut}>{t('runner.undoShortcut')}</kbd></>}
     </Button>
   );
+  return iconOnly ? <Tooltip label={t('runner.undo')}><span className="runner-utility-tooltip">{button}</span></Tooltip> : button;
 };

@@ -59,9 +59,11 @@ const refresh = async (): Promise<boolean> => {
   }
 };
 
+let playbackPauseRequested = false;
+
 const shouldContinue = (nextIsChained: boolean): boolean => {
   const { sendAutomatically, includeChained } = useRunStore.getState();
-  return sendAutomatically || (includeChained && nextIsChained);
+  return !playbackPauseRequested && (sendAutomatically || (includeChained && nextIsChained));
 };
 
 const nextIsChained = (): boolean => {
@@ -161,6 +163,19 @@ const startHold = (result: NextResponse, epoch: number, filename: string | null)
   void pollHold(++holdGeneration, epoch, filename);
 };
 
+/** Allow Pause to cancel the gap between automatic sends immediately. */
+const waitForAutoPlayDelay = async () => {
+  if (!useRunStore.getState().sendAutomatically) return;
+  await new Promise<void>(resolve => {
+    let timer: ReturnType<typeof setTimeout>;
+    let unsubscribe = () => {};
+    const finish = () => { clearTimeout(timer); unsubscribe(); resolve(); };
+    unsubscribe = useRunStore.subscribe(state => { if (!state.sendAutomatically) finish(); });
+    timer = setTimeout(finish, 1000);
+    if (!useRunStore.getState().sendAutomatically) finish();
+  });
+};
+
 const sendUntilStop = async (
   epoch: number,
   filename: string | null,
@@ -200,7 +215,10 @@ const sendUntilStop = async (
       if (chained) writeToLog('log.autoPaused');
       return;
     }
-    if (!useRunStore.getState().sendAutomatically) {
+    if (useRunStore.getState().sendAutomatically) {
+      await waitForAutoPlayDelay();
+      if (!isCurrentRun(epoch, filename) || !shouldContinue(chained)) return;
+    } else {
       writeToLog('log.autoChained', { seconds: CHAIN_DELAY_MS / 1000 });
       await wait(CHAIN_DELAY_MS);
       if (!isCurrentRun(epoch, filename) || !shouldContinue(chained)) return;
@@ -210,6 +228,19 @@ const sendUntilStop = async (
 };
 
 export const runService = {
+  /** Start or resume automatic playback without duplicating an in-flight send. */
+  playAutomatically: async () => {
+    const run = useRunStore.getState();
+    if ((run.pending && run.pending !== 'next') || (run.hold && run.pending !== 'next')) return;
+    playbackPauseRequested = false;
+    run.setSendAutomatically(true);
+    if (!run.pending) await runService.sendNext();
+  },
+  /** Finish the in-flight request, then stop automatic and chained continuation. */
+  pausePlayback: () => {
+    playbackPauseRequested = true;
+    useRunStore.getState().setSendAutomatically(false);
+  },
   currentEpoch: () => runEpoch,
 
   /**
@@ -242,6 +273,7 @@ export const runService = {
   sendNext: async () => {
     const run = useRunStore.getState();
     if (run.pending) return;
+    playbackPauseRequested = false;
     const epoch = runEpoch;
     const filename = scenarioFilename();
     const previousHold = run.hold;

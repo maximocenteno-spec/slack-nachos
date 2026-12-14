@@ -1,16 +1,14 @@
 import { useShellStore } from "../../../stores/shellStore";
 import { senderDisplayName } from "../../../utils/senderDisplay";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { nextIndex } from "@shared/rules";
 import { runService } from "../../../services/runService";
 import { useRunStore } from "../../../stores/runStore";
 import Badge from "../../common/Badge/Badge";
 import Avatar from "../../common/Avatar/Avatar";
-import Toggle from "../../common/Toggle/Toggle";
-import JumpForm from "../JumpForm/JumpForm";
-import StartFromModal from "../StartFromModal/StartFromModal";
+import Button from "../../common/buttons/Button/Button";
 import RunProgress from "../RunProgress/RunProgress";
+import RunnerNavigation from "./RunnerNavigation";
 import {
   SendNextButton,
   SkipButton,
@@ -31,11 +29,10 @@ export default function FloatingRunner({
 }) {
   const { t } = useTranslation();
   const conversationPreview = useShellStore(s => s.conversationPreviewOpen) && presenter;
-  const [startFromBeat, setStartFromBeat] = useState<number | null>(null);
   const optionsRef = useRef<HTMLDetailsElement>(null);
   const sendAutomatically = useRunStore((s) => s.sendAutomatically);
   const setSendAutomatically = useRunStore((s) => s.setSendAutomatically);
-  const { progress, messages, onPreview } = model;
+  const { progress, onPreview } = model;
   const sending = isSendingAction(model.pending);
   const playbackRoute = getRoute(progress, null, t);
   const route = progress.next ? beatRoute(progress.next, progress.heads) : null;
@@ -73,33 +70,29 @@ export default function FloatingRunner({
     };
   }, []);
 
-  const runStartFrom = (beat: number, clearMessages: boolean) => {
-    const stepId = progress.heads[beat]?.id;
-    if (stepId == null) return;
-    onPreview(null);
-    void runService.startFrom(stepId, beat, clearMessages);
-  };
-  const startFrom = (beat: number) => {
-    const start = messages.indexOf(progress.heads[beat]!);
-    const next = nextIndex(messages);
-    if (
-      (next === -1 || start < next) &&
-      messages.slice(start).some((m) => m.displayed)
-    )
-      setStartFromBeat(beat);
-    else runStartFrom(beat, false);
-  };
+  useEffect(() => {
+    if (!presenter && sendAutomatically && !model.executing && (model.error || !progress.next)) setSendAutomatically(false);
+  }, [presenter, sendAutomatically, model.executing, model.error, progress.next, setSendAutomatically]);
 
-  return (
-    <section className="floating-runner" aria-label="Playback controls">
-      <div className="floating-runner-row">
-        <div className="floating-runner-context">
-          <div className="floating-runner-label">
-            <span>{progress.next ? "UP NEXT" : "PLAYBACK"}</span>
-            <Badge className="floating-runner-status" data-tone={model.status.color} color={model.status.color} dot={!sending} role="status" aria-live="polite" aria-atomic="true">
+  const toggleAutoPlay = () => {
+    if (sendAutomatically) { runService.pausePlayback(); return; }
+    onPreview(null);
+    void runService.playAutomatically();
+  };
+  const autoPlayDisabled = !sendAutomatically && (!progress.next || (model.executing && model.pending !== 'next'));
+  const statusBadge = <Badge className="floating-runner-status" data-tone={model.status.color} color={model.status.color} dot={!sending} role="status" aria-live="polite" aria-atomic="true">
               {sending && <span className="floating-runner-status-spinner" aria-hidden="true" />}
               {model.status.label}
-            </Badge>
+            </Badge>;
+
+  const runner = (
+    <section className={`floating-runner${presenter ? '' : ' floating-runner--developer'}`} aria-label="Playback controls">
+      <div className="floating-runner-row">
+        <div className="floating-runner-context">
+          {presenter ? <>
+          <div className="floating-runner-label">
+            <span>{progress.next ? "UP NEXT" : "PLAYBACK"}</span>
+            {statusBadge}
           </div>
           <div className="floating-runner-position">
             <strong data-current-step={progress.current >= 0 || undefined}>{model.positionLabel}</strong>
@@ -117,11 +110,20 @@ export default function FloatingRunner({
             </div> : <span className="floating-runner-route">{playbackRoute}</span>
           )}
           </div>
+          </> : <>
+            <div className="floating-runner-position">
+              <div className="developer-runner-status">{statusBadge}{playbackStage && <span className="floating-runner-update" role="status">{t('runner.update', { current: playbackStage.current, total: playbackStage.total })}</span>}</div>
+              <strong data-current-step={progress.current >= 0 || undefined}>{model.positionLabel}</strong>
+            </div>
+          </>}
         </div>
         <div className="floating-runner-actions">
           <div className="floating-runner-primary">
             <SendNextButton model={model} hideIconWhileSending />
-            <details className="floating-runner-options" ref={optionsRef}>
+            {!presenter && <Button className="floating-runner-autoplay" variant="outlined" leadingIcon={sendAutomatically ? 'pause' : 'play'}
+              aria-pressed={sendAutomatically} disabled={autoPlayDisabled} title={sendAutomatically ? 'Pause after the current send' : 'Play the demo automatically'}
+              onClick={toggleAutoPlay}>{sendAutomatically ? 'Pause' : 'Auto-play'}</Button>}
+            {presenter && <details className="floating-runner-options" ref={optionsRef}>
               <summary
                 aria-label="More playback controls"
                 title="More playback controls"
@@ -141,52 +143,17 @@ export default function FloatingRunner({
                   <UndoButton model={model} short />
                   <SkipButton model={model} />
                 </div>
-                {!presenter && (
-                  <>
-                    <JumpForm
-                      total={progress.total}
-                      previewing={model.activePreview !== null}
-                      messageNumber={
-                        model.preview == null ? null : model.preview + 1
-                      }
-                      jumpIndex={model.activePreview}
-                      sending={isSendingAction(model.pending)}
-                      disabled={model.executing}
-                      onJump={onPreview}
-                      onBack={() => onPreview(null)}
-                      onStartFrom={startFrom}
-                      canStartFrom={(beat) =>
-                        progress.heads[beat]?.id != null &&
-                        !progress.heads[beat]?.skip
-                      }
-                    />
-                    <Toggle
-                      label={t("runner.sendAutomatically")}
-                      checked={sendAutomatically}
-                      onChange={(event) =>
-                        setSendAutomatically(event.target.checked)
-                      }
-                    />
-                  </>
-                )}
                 <small>
                   {presenter
                     ? "Space to send · ⌘Z to undo"
-                    : "Select a timeline message to preview it. Playback continues from Up next."}
+                    : "Select a timeline message to preview it. Playback continues from the current message."}
                 </small>
               </div>
-            </details>
+            </details>}
           </div>
         </div>
       </div>
-      {!presenter && model.preview !== null && (
-        <div className="floating-runner-preview-note">
-          Previewing message {model.preview + 1}. Send next continues from the
-          playback position.
-          <button onClick={() => onPreview(null)}>Back to current</button>
-        </div>
-      )}
-      <div
+      {presenter && <div
         className="floating-runner-progress"
         aria-label={`${progress.sent} of ${progress.total} messages sent`}
       >
@@ -197,23 +164,19 @@ export default function FloatingRunner({
           partFill={model.partFill}
           hideCount
         />
-      </div>
+      </div>}
       {model.errorMessage && (
         <p className="floating-runner-error" role="alert">
           {model.errorMessage}
         </p>
       )}
-      {startFromBeat !== null && (
-        <StartFromModal
-          open
-          beat={startFromBeat + 1}
-          onClose={() => setStartFromBeat(null)}
-          onConfirm={(clear) => {
-            setStartFromBeat(null);
-            runStartFrom(startFromBeat, clear);
-          }}
-        />
-      )}
     </section>
+  );
+
+  return presenter ? runner : (
+    <div className="developer-runner-shell">
+      <RunnerNavigation><div className="developer-runner-secondary-controls"><UndoButton model={model} short compact /><SkipButton model={model} alwaysVisible compact /></div></RunnerNavigation>
+      {runner}
+    </div>
   );
 }

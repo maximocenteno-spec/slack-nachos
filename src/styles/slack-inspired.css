@@ -868,3 +868,75 @@
   .slack-inspired .header-demo-name { font-size: 17px; line-height: 22px; }
   .slack-inspired .header-mode-switch > button { padding-inline: 10px; }
 }
+
+/* Developer playback workbench: separate running, inspection, and recovery. */
+.slack-inspired[data-layout] .floating-runner--developer { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(140px, 1fr) 334px; align-items: center; gap: 6px 8px; padding: 8px 10px; }
+.slack-inspired[data-layout] .floating-runner--developer .floating-runner-row { display: contents; }
+.slack-inspired[data-layout] .floating-runner--developer .floating-runner-context { display: flex; flex-direction: row; align-items: center; flex-wrap: wrap; grid-column: 1; grid-row: 1; gap: 6px 10px; }
+.slack-inspired[data-layout] .floating-runner--developer .floating-runner-position { grid-column: auto; grid-row: auto; flex-direction: column; align-items: flex-start; gap: 3px; }
+.slack-inspired[data-layout] .floating-runner--developer .floating-runner-position strong { white-space: nowrap; padding: 0; border: 0; border-radius: 0; background: transparent; color: #fff; font-size: 14px; line-height: 20px; text-align: left; font-variant-numeric: tabular-nums; }
+.slack-inspired[data-layout] .floating-runner--developer .floating-runner-position .floating-runner-status { min-width: 0; border: 0; padding: 0; background: transparent; font-size: 11px; font-weight: 600; }
+.slack-inspired[data-layout] .floating-runner--developer .floating-runner-actions { grid-column: 2; grid-row: 1; width: auto; justify-self: end; justify-content: flex-end; }
+.slack-inspired[data-layout] .floating-runner--developer .floating-runner-primary { display: flex; flex-wrap: nowrap; flex: 0 1 auto; width: auto; min-width: 0; gap: 6px; }
+.slack-inspired[data-layout] .floating-runner--developer .floating-runner-primary > button { height: 48px; min-height: 48px; padding: 0 12px; gap: 7px; border: 1px solid #885b8d; border-radius: 6px; background: #542359; color: #f6eaf8; font-size: 13px; line-height: 20px; white-space: nowrap; }
+.slack-inspired[data-layout] .floating-runner--developer .floating-runner-primary > button:hover:not(:disabled) { background: #63366b; border-color: #aa84b4; }
+.slack-inspired[data-layout] .floating-runner--developer button:disabled { opacity: .4; cursor: not-allowed; }
+.slack-inspired[data-layout] .floating-runner--developer .floating-runner-primary > #runner-send-next { flex: 0 0 224px; width: 224px; max-width: 100%; background: #007a5a; border-color: #007a5a; color: #fff; font-size: 14px; line-height: 20px; padding-inline: 12px; gap: 8px; }
+.slack-inspired[data-layout] .floating-runner--developer .floating-runner-primary > #runner-send-next:hover:not(:disabled) { background: #006b4f; border-color: #006b4f; }
+.slack-inspired[data-layout] .floating-runner--developer .floating-runner-primary svg { flex-shrink: 0; width: 18px; height: 18px; }
+.slack-inspired[data-layout] .floating-runner--developer .floating-runner-primary > .floating-runner-autoplay { flex: 0 0 104px; width: 104px; padding-inline: 12px; gap: 7px; font-size: 13px; }
+.slack-inspired[data-layout] .floating-runner--developer .floating-runner-autoplay[aria-pressed="true"] { background: #684674; border-color: #b291bc; }
+.slack-inspired[data-layout] .developer-runner-secondary-controls { display: flex; align-items: center; gap: 4px; padding-left: 8px; margin-left: 2px; border-left: 1px solid #75487b; }
+.slack-inspired[data-layout] .developer-runner-secondary-controls > button { flex: 0 0 auto; width: auto; min-width: max-content; padding-inline: 12px; }
+.slack-inspired[data-layout] .floating-runner--developer kbd { display: none; }
+.slack-inspired[data-layout] .floating-runner--developer .floating-runner-error { grid-column: 1 / -1; grid-row: 2; margin: 0; }
+.slack-inspired[data-layout] .developer-runner-status { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+/* Secondary message tools form a quiet lip behind the main runner. */
+.slack-inspired[data-layout] .developer-runner-shell { display: flex; flex-direction: column; min-width: 0; }
+.slack-inspired[data-layout] .developer-runner-shell > .developer-runner-navigation { position: relative; box-sizing: border-box; width: 100%; min-width: 0; margin: 0 0 -10px; padding: 4px 10px 14px; border: 1px solid #dfd5e4; border-bottom: 0; border-radius: 12px 12px 0 0; background: #eee9f0; color: #4a154b; }
+.slack-inspired[data-layout] .developer-runner-navigation .developer-jump-form { flex: 0 0 auto; display: flex; justify-content: flex-start; align-items: center; flex-wrap: nowrap; width: max-content; gap: 4px; min-width: 0; }
+.slack-inspired[data-layout] .developer-runner-navigation .developer-jump-form > label { flex-shrink: 0; display: flex; flex-direction: row; align-items: center; gap: 4px; margin: 0; }
+.slack-inspired[data-layout] .developer-runner-navigation label > span { color: #6d5973; font-size: 12px; line-height: 18px; }
+.slack-inspired[data-layout] .developer-runner-navigation .developer-message-input { box-sizing: border-box; width: 44px; height: 30px; min-height: 30px; padding: 3px 6px; border: 1px solid transparent; border-radius: 5px; background: #fff; color: #1d1c1d; box-shadow: none; font: inherit; font-size: 12px; font-variant-numeric: tabular-nums; color-scheme: light; }
+.slack-inspired[data-layout] .developer-runner-navigation button { flex: 0 0 auto; width: auto; height: 30px; min-height: 30px; padding: 4px 6px; border: 1px solid transparent; border-radius: 5px; background: transparent; box-shadow: none; color: #5e4567; font-size: 12px; font-weight: 500; line-height: 20px; white-space: nowrap; }
+.slack-inspired[data-layout] .developer-runner-navigation button:hover:not(:disabled) { color: #4a154b; background: #e0d5e6; border-color: #d1c0da; }
+.slack-inspired[data-layout] .developer-runner-navigation :is(input, button):focus-visible { outline: 2px solid #7c5384; outline-offset: 2px; }
+.slack-inspired[data-layout] .developer-runner-navigation .developer-jump-form > span { color: #806489; }
+
+.slack-inspired[data-layout] .developer-runner-navigation-row { overflow-x: auto; display: flex; align-items: center; justify-content: flex-start; flex-wrap: nowrap; gap: 8px; box-sizing: border-box; width: 100%; max-width: 100%; margin-left: auto; padding: 0; border-radius: 0; background: transparent; }
+.slack-inspired[data-layout] .developer-runner-navigation .developer-runner-secondary-controls > button { height: 30px; min-height: 30px; padding: 4px 8px; gap: 6px; }
+.slack-inspired[data-layout] .developer-runner-navigation .developer-runner-secondary-controls svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+.slack-inspired[data-layout] .developer-runner-navigation .developer-runner-secondary-controls { flex-shrink: 0; gap: 4px; padding-left: 4px; margin-left: 0; border-left-color: #cdbfd4; }
+.slack-inspired[data-layout] .developer-runner-navigation .runner-utility-tooltip { display: inline-flex; }
+.slack-inspired[data-layout] .developer-runner-navigation .runner-utility-icon { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 30px; width: 30px; min-width: 30px; height: 30px; min-height: 30px; padding: 0; gap: 0; }
+
+
+.slack-inspired[data-layout] .developer-runner-navigation .developer-jump-back { display: inline-flex; align-items: center; justify-content: center; width: auto; padding: 4px 6px; gap: 4px; }
+.slack-inspired[data-layout] .developer-runner-navigation .developer-jump-back svg { width: 16px; height: 16px; }
+
+.slack-inspired[data-layout] .developer-runner-navigation button:disabled { opacity: .4; cursor: not-allowed; }
+.slack-inspired[data-layout] .developer-runner-navigation kbd { display: none; }
+@container (max-width: 519px) {
+  .slack-inspired[data-layout] .floating-runner--developer { grid-template-columns: minmax(0, 1fr); }
+  .slack-inspired[data-layout] .floating-runner--developer .floating-runner-actions { grid-column: 1; grid-row: 2; justify-self: end; }
+  .slack-inspired[data-layout] .floating-runner--developer .floating-runner-error { grid-row: 3; }
+}
+@container (max-width: 379px) {
+  .slack-inspired[data-layout] .floating-runner--developer .floating-runner-primary { flex-wrap: wrap; justify-content: flex-end; }
+}
+
+/* Inspecting is distinct from moving playback; recovery actions share a size. */
+.slack-inspired[data-layout] .developer-runner-navigation .developer-inspect-field { display: inline-flex; align-items: center; gap: 12px; }
+.slack-inspired[data-layout] .developer-runner-navigation .developer-message-select { box-sizing: border-box; appearance: none; -webkit-appearance: none; width: 64px; height: 32px; padding: 4px 28px 4px 10px; border: 1px solid transparent; border-radius: 5px; background: #fff; color: #1d1c1d; font: inherit; font-size: 12px; font-variant-numeric: tabular-nums; color-scheme: light; cursor: pointer; }
+.slack-inspired[data-layout] .developer-runner-navigation .developer-message-select:disabled { opacity: .4; cursor: not-allowed; }
+.slack-inspired[data-layout] .developer-runner-navigation .developer-inspect-help { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 32px; padding: 0; }
+.slack-inspired[data-layout] .developer-runner-navigation .developer-inspect-help svg { width: 16px; height: 16px; }
+.slack-inspired[data-layout] .developer-runner-navigation .developer-jump-form { gap: 6px; }
+.slack-inspired[data-layout] .developer-runner-navigation .developer-runner-secondary-controls { gap: 6px; padding-left: 0; margin-left: auto; border-left: 0; }
+.slack-inspired[data-layout] .developer-runner-navigation .developer-runner-secondary-controls > button { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 76px; width: 76px; min-width: 76px; height: 32px; min-height: 32px; padding: 4px 8px; gap: 6px; }
+.slack-inspired[data-layout] .developer-runner-navigation :is(select, button):focus-visible { outline: 2px solid #7c5384; outline-offset: 1px; }
+
+.slack-inspired[data-layout] .developer-runner-navigation .developer-message-select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='m3 4.5 3 3 3-3' stroke='%236d5973' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; background-size: 12px 12px; }
+
+.slack-inspired[data-layout] .developer-runner-navigation .developer-jump-form > .developer-inspect-field { gap: 12px; }

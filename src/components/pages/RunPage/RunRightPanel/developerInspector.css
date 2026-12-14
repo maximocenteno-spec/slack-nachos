@@ -98,3 +98,4 @@
 .log-panel-resize { display: grid; place-items: center; width: 30px; height: 30px; border: 0; background: transparent; color: #b6a5c5; cursor: nwse-resize; touch-action: none; }
 .log-panel-resize:focus-visible { outline: 2px solid #bcb1e7; outline-offset: -3px; }
 
+
